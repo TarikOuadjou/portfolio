@@ -255,7 +255,7 @@ function renderNav() {
 }
 
 function renderFooter() {
-  return `<footer class="site-footer"><span>© ${new Date().getFullYear()} ${profile.name}</span><span class="muted">Handcrafted with HTML, CSS &amp; JS</span><button class="footer-top" type="button" data-top>Back to top ↑</button></footer>`;
+  return `<footer class="site-footer"><span>© ${new Date().getFullYear()} ${profile.name}</span><button class="footer-top" type="button" data-top>Back to top ↑</button></footer>`;
 }
 
 /* ---------- Home page ---------- */
