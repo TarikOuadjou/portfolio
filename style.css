@@ -284,8 +284,9 @@ section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
 .topic:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 40%, var(--rule)); box-shadow: var(--shadow); }
 .topic-icon {
   width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px;
-  background: var(--surface); border: 1px solid var(--rule); font-size: 1.05rem;
+  background: var(--surface); border: 1px solid var(--rule); color: var(--accent);
 }
+.topic-icon svg { width: 19px; height: 19px; }
 .passion-list .topic { background: transparent; border-style: dashed; }
 
 /* Separate pages (projects, resume) */
@@ -498,7 +499,8 @@ section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
   .topic-grid { grid-template-columns: 1fr; }
   .passion-list { display: flex; flex-wrap: wrap; }
   .passion-list .topic { padding: .5rem .8rem .5rem .55rem; font-size: .9rem; }
-  .passion-list .topic-icon { width: 28px; height: 28px; font-size: .9rem; }
+  .passion-list .topic-icon { width: 28px; height: 28px; }
+  .passion-list .topic-icon svg { width: 16px; height: 16px; }
   .timeline { padding-left: 1.5rem; }
   .t-item { padding: 1.15rem 1.15rem; }
   .t-item::before { left: calc(-1.5rem + .4rem - 5px); }

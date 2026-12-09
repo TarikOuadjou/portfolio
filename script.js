@@ -32,16 +32,16 @@ const skills = [
 
 // Topics shown in "About me".
 const topics = [
-  { icon: "🧠", label: "Large Language Models" },
-  { icon: "🎲", label: "Probabilistic ML" },
-  { icon: "🧩", label: "Deep Learning" },
-  { icon: "📈", label: "Time Series Forecasting" }
+  { icon: "llm", label: "Large Language Models" },
+  { icon: "probability", label: "Probabilistic ML" },
+  { icon: "network", label: "Deep Learning" },
+  { icon: "timeseries", label: "Time Series Forecasting" }
 ];
 
 const interests = [
-  { icon: "🏃", label: "Running" },
-  { icon: "🥋", label: "Brazilian Jiu-Jitsu" },
-  { icon: "🍳", label: "Cooking" }
+  { icon: "running", label: "Running" },
+  { icon: "belt", label: "Brazilian Jiu-Jitsu" },
+  { icon: "cooking", label: "Cooking" }
 ];
 
 const projects = [
@@ -87,6 +87,18 @@ let lastFocused = null;
 let currentPage = null;
 let spy = null;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Line icons used in "About me" (topics and hobbies). Each one is drawn on a 24x24 grid.
+const topicIcons = {
+  llm: '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/>',
+  probability: '<path d="M2.5 19h19"/><path d="M2.5 17.5c3.5 0 5-2.5 6.5-6S11 6 12 6s1.5 2 3 5.5 3 6 6.5 6"/><circle cx="12" cy="6" r=".2"/>',
+  network: '<circle cx="5" cy="7" r="1.8"/><circle cx="5" cy="17" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="7" r="1.8"/><circle cx="19" cy="17" r="1.8"/><path d="M6.6 7.9 10.4 11M6.6 16.1l3.8-3.1M13.6 11l3.8-3.1M13.6 13l3.8 3.1"/>',
+  timeseries: '<path d="M4 4v16h16"/><path d="m7 15 3.5-4.5 3 3L19 7"/><circle cx="19" cy="7" r="1.2"/>',
+  running: '<path d="M3 17.5V14l5-1.2 1.6-4.3 3 1.1-.9 2.3 4 1.5c2.7 1 5.3 2 5.3 4.1v1z"/><path d="m10.6 12.1 1.4.5M10 14l1.4.5M3 17.5h18"/>',
+  belt: '<path d="M3 9.5h18v3.5H3z"/><path d="M10.5 8.5h3v5.5h-3z"/><path d="m11 14-2 6M13 14l2 6"/>',
+  cooking: '<circle cx="10" cy="14" r="6"/><path d="M16 14h5.5"/><path d="M8 3.5c-.8.8-.8 1.7 0 2.5s.8 1.7 0 2.5M12 3.5c-.8.8-.8 1.7 0 2.5s.8 1.7 0 2.5"/>'
+};
+const topicIcon = name => `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${topicIcons[name] || ""}</g></svg>`;
 
 const icons = {
   github: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>`,
@@ -275,7 +287,7 @@ function renderHero() {
 }
 
 function renderAbout() {
-  const tile = item => `<li class="topic"><span class="topic-icon" aria-hidden="true">${item.icon}</span><span>${item.label}</span></li>`;
+  const tile = item => `<li class="topic"><span class="topic-icon" aria-hidden="true">${topicIcon(item.icon)}</span><span>${item.label}</span></li>`;
   return `<section id="about">${sectionHead("About me")}
     <div class="about-card reveal">
       <p class="about-hook">${profile.bio} <span class="about-emoji" aria-hidden="true">🫡</span></p>
