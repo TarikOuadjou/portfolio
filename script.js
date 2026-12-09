@@ -314,7 +314,10 @@ function renderContact() {
 /* ---------- Projects page ---------- */
 
 function filterChips() {
-  const allTags = ["All", ...new Set(projects.flatMap(project => project.tags))];
+  // Filter order; any tag not listed here is added at the end.
+  const tagOrder = ["Learning", "Modeling", "Theory", "Deep Learning", "Machine Learning", "Health", "Industry"];
+  const used = new Set(projects.flatMap(project => project.tags));
+  const allTags = ["All", ...tagOrder.filter(t => used.has(t)), ...[...used].filter(t => !tagOrder.includes(t))];
   return allTags.map(t => `<button class="chip${t === activeTag ? " active" : ""}" data-tag="${t}" type="button" aria-pressed="${t === activeTag}">${t}</button>`).join("");
 }
 
@@ -347,7 +350,7 @@ function projectCards() {
 
 function renderProjectsPage() {
   return `<section class="page" id="projects">
-    ${pageHead("Projects", "A selection of research and industrial machine learning work. Click a card to read more.")}
+    ${pageHead("Projects")}
     <div class="filter-row reveal"${delay(3)} id="filterRow" role="group" aria-label="Filter projects by tag">${filterChips()}</div>
     <div class="project-grid" id="projectGrid">${projectCards()}</div>
   </section>`;
