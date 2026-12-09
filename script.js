@@ -45,7 +45,7 @@ const interests = [
 ];
 
 const projects = [
-  { date: "2026-12", dateLabel: "Ongoing", title: "Foundation Models for Histopathology Registration", tags: ["Learning", "Deep Learning", "Health"], description: "Final study project with INSERM: benchmarking and improving pathology foundation models for H&E/IHC landmark matching.", report: "Final study project with the Cancer Data Science Unit (INSERM) and CentraleSupélec.\n\nThe same tumour tissue is often stained in two different ways (H&E and IHC), and the two images have to be aligned. To do this, we match landmarks between the two images using embeddings from pathology foundation models.\n\nThe project benchmarks these foundation models on landmark matching and works on improving their embeddings.", reportUrl: "", reportInProgress: true, github: "", githubConfidential: true },
+  { date: "2026-12", dateLabel: "Ongoing", title: "Foundation Models for Histopathology Registration", tags: ["Learning", "Deep Learning", "Health"], description: "Final study project with INSERM: benchmarking and improving pathology foundation models for H&E/IHC landmark matching.", report: "Final study project with the Cancer Data Science Unit (INSERM) and CentraleSupélec.\n\nThe same tumour tissue is often stained in two different ways (H&E and IHC), and the two images have to be aligned. To do this, we match landmarks between the two images using embeddings from pathology foundation models.\n\nThe project benchmarks these foundation models on landmark matching and works on improving their embeddings.", reportUrl: "", reportInProgress: true, github: "", githubInProgress: true },
   { date: "2026-11", title: "Automated Boat Segmentation for Insurance Pricing", award: "1st place", tags: ["Learning", "Machine Learning"], description: "Bain & Company × April hackathon: assigning insurance pricing segments to new boat models.", report: "Hackathon organised by Bain & Company and April: the goal was to assign a pricing segment to new boat models.\n\nThe approach started from domain knowledge, with simple and interpretable segmentation rules. On top of that, an ML and LLM pipeline combined a boat database with web-sourced data: XGBoost handled most boats, and an LLM agent using photos and web data took over the uncertain cases.\n\nIt reached 82% accuracy, and all 50 anomalies it flagged were confirmed by domain experts. The project won 1st place.", reportUrl: "", reportConfidential: true, github: "", githubConfidential: true },
   { date: "2026-11", title: "Paris Traffic Forecasting", tags: ["Learning", "Machine Learning"], description: "Forecasting Paris traffic up to 5 days ahead to help plan deliveries.", report: "Datathon organised by BCG X: predict traffic on Paris roads up to 5 days ahead, using 12 years of road-sensor data.\n\nSome sensors had missing values. We filled them with a model that guesses a road's traffic from the roads around it.\n\nOur forecasts cut the error by up to half compared with a simple baseline, and we turned them into a tool to help a delivery company plan its rounds.", reportUrl: "./report/BCGX_Datathon_Traffic_Forecasting.pdf", github: "https://github.com/TarikOuadjou/datathon_bgcx" },
   { id: "ska-datachallenge-3b", date: "2026-09", title: "SKA DataChallenge 3b", tags: ["Learning", "Modeling", "Deep Learning"], description: "Deep-learning-based Bayesian inference using fiducial values from SKA cosmological data.", report: "I am working on inferring the ionization fraction during the Epoch of Reionization from an observed 21-cm power spectrum.\n\nTo do this, we generate fiducial power spectra with 21cmFAST and use them to build the dataset.\n\nThe idea is then to use MCMC to infer the astrophysical parameters. The issue is that running 21cmFAST for every likelihood evaluation is too slow.\n\nWe are therefore building a deep learning surrogate model to reproduce the simulator much faster and make the inference practical.", reportUrl: "", reportConfidential: true, github: "https://github.com/TarikOuadjou/SkaData" },
@@ -308,9 +308,14 @@ function filterChips() {
 
 function projectCard(project, number, i) {
   const projectIndex = projects.indexOf(project);
+  const firstReport = Array.isArray(project.reportUrl) ? project.reportUrl[0] : project.reportUrl;
   const github = project.github
     ? `<a class="icon-btn small" href="${project.github}" target="_blank" rel="noopener" aria-label="${project.title} on GitHub">${icons.github}</a>`
-    : (project.githubConfidential ? `<span class="private-note">${icons.lock}Confidential</span>` : "");
+    : firstReport
+      ? `<a class="pdf-link" href="${firstReport}" target="_blank" rel="noopener" aria-label="${project.title}: PDF report">${icons.doc}PDF</a>`
+      : project.githubInProgress
+        ? `<span class="private-note">${icons.doc}In progress</span>`
+        : (project.githubConfidential ? `<span class="private-note">${icons.lock}Confidential</span>` : "");
   return `<article class="card reveal"${delay(i)}${project.id ? ` id="project-${project.id}"` : ""}>
     <div class="card-top"><span class="card-num">${String(number).padStart(2, "0")}</span><span>${project.dateLabel || formatDate(project.date)}</span></div>
     ${project.award ? `<span class="award">${project.award}</span>` : ""}
@@ -395,6 +400,7 @@ function openProjectModal(projectIndex) {
     : (project.reportConfidential ? `<span class="private-note">${icons.lock}Report confidential</span>` : "");
   const githubLink = project.github
     ? `<a class="btn primary" href="${project.github}" target="_blank" rel="noopener">${icons.github}GitHub ${icons.external}</a>`
+    : project.githubInProgress ? `<span class="private-note">${icons.github}Code in progress</span>`
     : (project.githubConfidential ? `<span class="private-note">${icons.lock}GitHub confidential</span>` : "");
   document.getElementById("modalLinks").innerHTML = githubLink + reportLinks;
   modal.hidden = false;
