@@ -255,7 +255,7 @@ function renderNav() {
 }
 
 function renderFooter() {
-  return `<footer class="site-footer"><span>© ${new Date().getFullYear()} ${profile.name}</span><span class="muted footer-note">This site was built with AI assistance.</span><button class="footer-top" type="button" data-top>Back to top ↑</button></footer>`;
+  return `<footer class="site-footer"><span>© ${new Date().getFullYear()} ${profile.name}</span><span class="muted footer-note">This site was vibe-coded.</span><button class="footer-top" type="button" data-top>Back to top ↑</button></footer>`;
 }
 
 /* ---------- Home page ---------- */
